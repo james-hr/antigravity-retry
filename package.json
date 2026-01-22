@@ -1,0 +1,76 @@
+{
+  "name": "antigravity-auto-retry",
+  "displayName": "Antigravity Auto-Retry",
+  "description": "Automatically clicks Retry when Antigravity agent fails during code generation - uses Chrome DevTools Protocol injection",
+  "version": "2.0.1",
+  "publisher": "tonymihov",
+  "author": {
+    "name": "Tony Mihov"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tonymihov/antigravity-auto-retry"
+  },
+  "bugs": {
+    "url": "https://github.com/tonymihov/antigravity-auto-retry/issues"
+  },
+  "homepage": "https://github.com/tonymihov/antigravity-auto-retry#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "auto-retry",
+    "retry",
+    "agent",
+    "automation",
+    "gemini"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravity-auto-retry.start",
+        "title": "Auto-Retry: Start"
+      },
+      {
+        "command": "antigravity-auto-retry.stop",
+        "title": "Auto-Retry: Stop"
+      },
+      {
+        "command": "antigravity-auto-retry.status",
+        "title": "Auto-Retry: Show Status"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Auto-Retry",
+      "properties": {
+        "antigravity-auto-retry.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable auto-retry on startup"
+        },
+        "antigravity-auto-retry.intervalMs": {
+          "type": "number",
+          "default": 1500,
+          "description": "Check interval in milliseconds"
+        },
+        "antigravity-auto-retry.useCDP": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use Chrome DevTools Protocol for injection (requires --remote-debugging-port=9222)"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "ws": "^8.14.0"
+  }
+}
