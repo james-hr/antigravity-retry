@@ -44,7 +44,7 @@ Create a launch script:
 ### From Command Line
 
 ```bash
-antigravity --install-extension antigravity-auto-retry-2.0.0.vsix
+antigravity --install-extension antigravity-auto-retry-2.0.1.vsix
 ```
 
 ## 🎮 Commands
