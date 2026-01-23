@@ -23,13 +23,47 @@ Edit your Antigravity desktop file to include the debugging flag:
 Exec=/usr/share/antigravity/antigravity --remote-debugging-port=9222 %F
 ```
 
-### Option 2: Launch Script
+### Option 2: Launch Script (Linux)
 
 Create a launch script:
 
 ```bash
 #!/bin/bash
 /usr/share/antigravity/antigravity --remote-debugging-port=9222 "$@"
+```
+
+### Option 3: Windows - Desktop Shortcut (Recommended)
+
+1. **Right-click on your desktop** → New → Shortcut
+2. **Set the target** to include the debugging flag:
+
+```
+"C:\Users\<YourUsername>\AppData\Local\Programs\Antigravity\Antigravity.exe" --remote-debugging-port=9222
+```
+
+3. **Name the shortcut** (e.g., "Antigravity (Debug)")
+4. **Right-click → Pin to taskbar** so you always launch with debugging enabled
+
+### Option 4: Windows - Modify Existing Shortcut
+
+1. **Right-click** on your existing Antigravity shortcut
+2. Click **Properties**
+3. In the **Target** field, append ` --remote-debugging-port=9222`
+4. Click **OK**
+
+### Option 5: Windows - Batch Script
+
+Create `launch-antigravity-debug.bat`:
+
+```batch
+@echo off
+start "" "C:\Users\%USERNAME%\AppData\Local\Programs\Antigravity\Antigravity.exe" --remote-debugging-port=9222
+```
+
+### Option 6: Windows - PowerShell
+
+```powershell
+& "C:\Users\$env:USERNAME\AppData\Local\Programs\Antigravity\Antigravity.exe" --remote-debugging-port=9222
 ```
 
 ## 📦 Installation
